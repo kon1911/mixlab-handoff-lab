@@ -48,3 +48,4 @@ dialog [hidden]{display:none}#dialog-error{color:#ffbe95;font-size:.875rem}
 #font-options .selected{border-color:var(--cyan);color:var(--cyan)}
 #font-reset{margin:7px;padding:6px}#font-status{display:block;font-size:.8rem;line-height:1.5}
 .thumb .sample-ink{display:block;width:26px;height:24px;background:currentColor;mask:var(--sample) center/contain no-repeat}
+#undo-move:disabled{opacity:.5;cursor:not-allowed}

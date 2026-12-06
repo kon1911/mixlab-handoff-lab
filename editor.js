@@ -181,11 +181,28 @@ function hitsText(point) {
   return model.text.trim() && point.x >= bounds.left && point.x <= bounds.left + bounds.width
     && point.y >= bounds.top && point.y <= bounds.top + bounds.height;
 }
+const undoMoveButton = document.querySelector("#undo-move");
+let lastMoveStart = null;
 let drag;
+
+undoMoveButton.addEventListener("click", () => {
+  if (!lastMoveStart) return;
+  model.x = lastMoveStart.x;
+  model.y = lastMoveStart.y;
+  lastMoveStart = null;
+  undoMoveButton.disabled = true;
+  refresh();
+});
 canvas.addEventListener("pointerdown", event => {
   const point = canvasPoint(event);
   if (drag || event.button !== 0 || !hitsText(point)) return;
-  drag = {id: event.pointerId, dx: point.x - bounds.left, dy: point.y - bounds.top};
+  drag = {
+    id: event.pointerId,
+    dx: point.x - bounds.left,
+    dy: point.y - bounds.top,
+    startLeft: bounds.left,
+    startTop: bounds.top
+  };
   canvas.setPointerCapture(event.pointerId);
   canvas.style.cursor = "grabbing";
 });
@@ -198,6 +215,12 @@ canvas.addEventListener("pointermove", event => {
   refresh();
   model.x = bounds.left / canvas.width;
   model.y = bounds.top / canvas.height;
+});
+canvas.addEventListener("pointerup", event => {
+  if (!drag || drag.id !== event.pointerId) return;
+  if (bounds.left === drag.startLeft && bounds.top === drag.startTop) return;
+  lastMoveStart = {x: drag.startLeft / canvas.width, y: drag.startTop / canvas.height};
+  undoMoveButton.disabled = false;
 });
 canvas.addEventListener("lostpointercapture", () => { drag = null; canvas.style.cursor = ""; });
 
