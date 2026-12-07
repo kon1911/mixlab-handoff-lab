@@ -1,24 +1,82 @@
 <!doctype html>
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>MIXLAB · 이미지 & 텍스트 스튜디오</title><link rel="stylesheet" href="./studio.css"><body>
-<header><div class="brand"><span class="mark" aria-hidden="true">M</span>MIXLAB</div><span class="tagline">Image & Text Studio</span><nav aria-label="작업 메뉴"><button type="button" disabled class="new"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>새 작업</button><span class="sep"></span><button type="button" id="undo-move" aria-keyshortcuts="Control+Z" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12"/></svg>이동 되돌리기</button><button disabled aria-label="다시 실행"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0 0 12"/></svg></button></nav></header>
-<main><div class="title"><div><div class="eyebrow"><span></span> DESIGN WORKSPACE</div><h1>디자인 스튜디오</h1></div><div class="doc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v6h5"/></svg> Signal Shift</div></div>
-<div class="workspace"><aside class="panel assets"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg> 디자인 소스</h2><section><h3>배경 이미지</h3><input id="image-file" type="file" accept="image/png,image/jpeg" hidden><button type="button" class="drop"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg></span><strong>이미지 업로드</strong><small>PNG 또는 JPEG</small></button><p id="image-status" role="status"></p></section>
-<section><h3>화면 비율</h3><div class="ratios"><button type="button" data-ratio="1:1" aria-pressed="true" class="selected"><em style="aspect-ratio:1/1"></em>1:1</button><button type="button" data-ratio="4:5" aria-pressed="false"><em style="aspect-ratio:4/5"></em>4:5</button><button type="button" data-ratio="9:16" aria-pressed="false"><em style="aspect-ratio:9/16"></em>9:16</button></div></section>
-<section><h3>기본 템플릿</h3><div class="templates"><button data-preset="cyber" class="template active" aria-pressed="true"><span class="thumb cyber" aria-hidden="true">◎</span><span><strong>Cyber Security</strong><small>정보보안 캠페인</small></span></button><button data-preset="promo" class="template" aria-pressed="false"><span class="thumb promo" aria-hidden="true">✳</span><span><strong>Promotion</strong><small>홍보 및 이벤트</small></span></button><button data-preset="quote" class="template" aria-pressed="false"><span class="thumb quote" aria-hidden="true">“</span><span><strong>Quote Card</strong><small>명언 카드</small></span></button></div></section><section><h3>내 템플릿</h3><div id="user-templates"></div><div class="json-actions"><button type="button" id="import-templates">JSON 가져오기</button><button type="button" id="export-templates">JSON 내보내기</button></div><input type="file" id="json-file" accept=".json,application/json" hidden><p id="library-status" role="status"></p></section></aside>
-<article class="panel preview"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z M8 8h8v8H8z"/></svg> 캔버스 미리보기 <small>1:1</small></h2><div class="board"><canvas width="1080" height="1080" tabindex="0" aria-label="이미지와 문구 합성 미리보기"></canvas></div><div class="canvas-info"><span><i></i> 아트보드 1</span><span>1080 × 1080 px</span></div></article>
-<aside class="panel inspector"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8m4 0h6M3 17h3m4 0h11M11 4v6M7 14v6"/></svg> 텍스트 속성</h2><section><label for="copy">문구</label><textarea id="copy" placeholder="이미지에 넣을 문구" spellcheck="false">SIGNAL
-SHIFT.</textarea><small id="text-status" role="status"></small></section><section class="type"><div class="font-field"><label>글씨체</label><details id="font-menu"><summary id="font-name">기본 글씨체</summary><div id="font-options"></div><button id="font-reset" type="button">기본 글씨체로 초기화</button></details><small role="status" id="font-status"></small></div><label for="size">글자 크기</label><div class="size-row"><input type="range" id="size" min="16" max="256" value="150"><output>150 <small>px</small></output></div><label for="ink">글자 색상</label><div class="color"><input id="ink" type="color" value="#ffffff"><output for="ink">#FFFFFF</output></div><label for="weight">글자 굵기</label><select id="weight"><option value="400">Regular</option><option value="700">Bold</option><option value="900" selected>Black</option></select><label for="leading">줄 간격</label><select id="leading"><option value="1">1.0</option><option value="1.2" selected>1.2</option><option value="1.5">1.5</option><option value="2">2.0</option></select><h3>텍스트 정렬</h3><div class="align"><button aria-pressed="true" class="selected" aria-label="왼쪽 정렬"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 10h12M3 15h18M3 20h12"/></svg></button><button aria-pressed="false" class="" aria-label="가운데 정렬"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M6 10h12M3 15h18M6 20h12"/></svg></button><button aria-pressed="false" class="" aria-label="오른쪽 정렬"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M9 10h12M3 15h18M9 20h12"/></svg></button></div></section></aside></div>
-<footer><div class="note"><i></i> 캔버스에서 문구를 드래그해 이동 · Ctrl+Z로 되돌리기</div><div><button type="button" id="save-template"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5z"/></svg>템플릿 저장</button><button type="button" id="download" class="primary"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>PNG 다운로드</button></div></footer><p id="download-status" role="status"></p></main><dialog id="template-dialog" aria-labelledby="dialog-title">
-  <form id="template-form">
-    <h2 id="dialog-title"></h2>
-    <p id="dialog-hint"></p>
-    <label id="name-field">템플릿 이름<input id="template-name" type="text" autocomplete="off"></label>
-    <p id="dialog-error" role="alert"></p>
-    <div class="dialog-actions"><button type="button" id="cancel-template">취소</button><button class="primary" id="confirm-template">저장</button></div>
-  </form>
-</dialog>
-<script src="./poster.js"></script><script src="./fonts.js"></script><script src="./editor.js"></script><script src="./template-file.js"></script><script src="./templates.js"></script></body></html>
-
-
-
-
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MIXLAB 편집기의 마지막 드래그 되돌리기 기능과 A/B 인수인계 재현 결과">
+  <title>과제 5 · MIXLAB A/B 비교 보고서</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="mast"><div class="shell"><span>MIXLAB</span><span>과제 5 · A/B 비교 보고서</span></div></header>
+  <main id="main" class="shell">
+    <section aria-labelledby="title" class="hero">
+      <h1 id="title">마지막 문구 이동 되돌리기</h1>
+      <p class="intro">문구를 드래그한 뒤 버튼이나 캔버스의 <kbd>Ctrl+Z</kbd>로 마지막 이동 한 번을 복원합니다.</p>
+      <ol class="flow" aria-label="A 종료, B가 수정 전 동일한 결과 재현, B 최종">
+        <li><span>A 종료</span><strong>9<span>/10</span></strong><small>T08 실패</small></li>
+        <li><span>B 수정 전 · 동일 결과 재현</span><strong>9<span>/10</span></strong><small>T08 실패, 좌표 일치</small></li>
+        <li><span>B 최종</span><strong>10<span>/10</span></strong><small>고정 검사 전체 통과</small></li>
+      </ol>
+      <div class="section-head"><h2>A/B 비교</h2><p>공통 상한 · 각 60분, 사용자 요청 8회</p></div>
+      <div class="table-wrap" role="region" aria-label="A/B 비교표" tabindex="0">
+        <table id="comparison">
+          <thead><tr><th scope="col">세션</th><th scope="col">실제 작업 시간</th><th scope="col">사용자 요청 수</th><th scope="col">전체 검사 회차</th><th scope="col">오류 회차</th><th scope="col">마지막 통과 수</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td>1분 41초</td><td>1회</td><td>1회</td><td>1회</td><td><strong>9/10</strong></td></tr>
+            <tr><th scope="row">B</th><td>3분 25.419초</td><td>1회</td><td>2회</td><td>1회</td><td><strong>10/10</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">A는 버튼을 구현했고, B는 재현 검사 후 단축키 동작을 완성했습니다. FAIL이 하나 이상 나온 전체 검사를 오류 1회로 셉니다. B의 수정 전 검사에서 오류 1회, 최종 검사에서 오류 0회였습니다. 두 세션의 미실행과 중단은 각각 0회입니다.</p>
+      <nav class="actions" aria-label="보고서 탐색"><a href="#checks">검사 10개 보기</a><a href="#handoff">인수인계 보기</a><a class="primary" id="try-editor" href="editor.html">기능 체험</a></nav>
+    </section>
+    <section id="checks" aria-labelledby="checks-heading">
+      <div class="section-head"><h2 id="checks-heading">고정 검사 10개</h2><a href="https://github.com/kon1911/mixlab-handoff-lab/blob/6186b98c3715f12e2c57623288f37461e444daaa/CHECKS.md">고정 검사 원문</a></div>
+      <p>좌표는 캔버스에서 렌더링된 문구 상자의 좌상단입니다. 이동·복원의 허용 오차는 X·Y 각각 1px입니다. T05는 첫 화면 그대로 확인하고 나머지 검사는 기본 글꼴로 MM, 40px, #ff00ff를 사용합니다.</p>
+      <div class="table-wrap" role="region" aria-label="고정 검사 입력, 기대값, 결과" tabindex="0">
+        <table id="fixed-checks">
+          <thead><tr><th scope="col">ID</th><th scope="col">입력·조작</th><th scope="col">기대 결과</th><th scope="col">A 종료</th><th scope="col">B 수정 전</th><th scope="col">B 최종</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">T01</th><td>1:1 · (54, 610.2)에서 (214, 610.2)로 가로 드래그 후 버튼</td><td>(54, 610.2)로 복원</td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td></tr>
+            <tr><th scope="row">T02</th><td>4:5 · (54, 762.75)에서 (54, 882.75)로 세로 드래그 후 버튼</td><td>(54, 762.75)로 복원</td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td></tr>
+            <tr><th scope="row">T03</th><td>9:16 · (54, 1084.8)에서 (214, 1204.8)로 대각선 드래그 후 버튼</td><td>(54, 1084.8)로 복원</td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td></tr>
+            <tr><th scope="row">T04</th><td>1:1 · (54, 610.2) → (214, 610.2) → (214, 730.2)로 두 번 드래그 후 버튼</td><td>(214, 610.2)로 복원</td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td></tr>
+            <tr><th scope="row">T05</th><td>1:1 · 새 편집기에서 기본 문구 (54, 610.2) 확인</td><td>조작 없이 버튼이 보이고 비활성</td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td></tr>
+            <tr><th scope="row">T06</th><td>1:1 · (54, 610.2)에 놓인 문구 안 (74, 630.2)을 이동 없이 클릭</td><td>위치 유지, 버튼 비활성</td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td></tr>
+            <tr><th scope="row">T07</th><td>1:1 · (54, 610.2) → (214, 610.2)로 드래그 후 버튼을 누르고 한 번 더 클릭</td><td>(54, 610.2)로 복원 후 버튼 비활성, 재클릭해도 위치 유지</td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td></tr>
+            <tr><th scope="row">T08</th><td>1:1 · (54, 610.2) → (214, 610.2)로 드래그 후 캔버스에서 Ctrl+Z</td><td>(54, 610.2)로 복원</td><td><span class="status fail">FAIL</span><small>X 214px</small></td><td><span class="status fail">FAIL</span><small>X 214px</small></td><td><span class="status pass">PASS</span><small>X 54px</small></td></tr>
+            <tr><th scope="row">T09</th><td>1:1 · (54, 610.2) → (214, 610.2)로 드래그 후 입력란의 MM 끝에 x 입력, Ctrl+Z</td><td>MM 복원, (214, 610.2) 유지</td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td></tr>
+            <tr><th scope="row">T10</th><td>1:1 · (54, 610.2) → (214, 610.2)로 드래그 후 버튼으로 복원하고 PNG 저장</td><td>1080×1080, 문구 픽셀 좌·우·상·하 경계가 드래그 전과 각각 1px 이내</td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="key-cases">
+        <article><h3>T08 · 캔버스에서 <kbd>Ctrl+Z</kbd></h3><p>A 종료와 B 수정 전에는 드래그한 위치인 <strong>X 214px</strong>에 머물렀습니다. B 최종에서는 원래 위치인 <strong>X 54px</strong>로 복원됐고, Y는 610.2px였습니다.</p></article>
+        <article><h3>T09 · 입력란에서 <kbd>Ctrl+Z</kbd></h3><p>세 시점 모두 텍스트가 <strong>MMx → MM</strong>으로 돌아갔고, 문구 위치는 드래그한 좌표 <strong>(214, 610.2)</strong>에 유지됐습니다.</p></article>
+      </div>
+    </section>
+    <section id="handoff" aria-labelledby="handoff-heading">
+      <h2 id="handoff-heading">인수인계와 작업 이력</h2>
+      <ol class="history">
+        <li><h3>A 시작</h3><p>공통 최초 요청과 고정 검사 10개를 준비했습니다.</p><a href="https://github.com/kon1911/mixlab-handoff-lab/commit/6186b98c3715f12e2c57623288f37461e444daaa">A 시작 고정 커밋</a></li>
+        <li><h3>A 종료·인계</h3><p>이동 되돌리기 버튼을 구현해 전체 검사 한 회차에서 9개를 통과했습니다.</p><a href="https://github.com/kon1911/mixlab-handoff-lab/commit/aabce93e441374fb40260a10f58e9377627d48b5">A 종료 고정 커밋</a> · <a href="https://github.com/kon1911/mixlab-handoff-lab/blob/aabce93e441374fb40260a10f58e9377627d48b5/HANDOFF.md">A 인수인계 원본</a></li>
+        <li><h3>B 시작</h3><p>새 폴더의 깨끗한 작업 트리에서 코드 수정 전에 검사했습니다. 10개 판정과 출력 좌표가 A 종료 기록과 모두 일치했습니다.</p><a href="https://github.com/kon1911/mixlab-handoff-lab/commit/aabce93e441374fb40260a10f58e9377627d48b5">B 시작 고정 커밋</a> · <a href="https://github.com/kon1911/mixlab-handoff-lab/blob/84f0ec3e81f7d224096d9f13c9bd74efab9fd917/HANDOFF.md#b가-수정-전에-작성">B 수정 전 재현 기록</a></li>
+        <li><h3>B 종료</h3><p>캔버스 단축키와 입력란의 편집 취소를 확인했고, 최종 검사 10개를 통과했습니다.</p><a href="https://github.com/kon1911/mixlab-handoff-lab/commit/84f0ec3e81f7d224096d9f13c9bd74efab9fd917">B 종료 고정 커밋</a> · <a href="https://github.com/kon1911/mixlab-handoff-lab/blob/84f0ec3e81f7d224096d9f13c9bd74efab9fd917/HANDOFF.md">B가 보완한 인수인계 문서</a></li>
+      </ol>
+      <div class="evidence">
+        <h3>재현할 때 보완한 항목</h3>
+        <p>A 원본은 <code>NODE_PATH</code>를 지정했다고 기록했습니다. 실제 설정 명령이 빠져 있어 B가 수정 전 재현에 사용한 PowerShell 명령을 기록했습니다.</p>
+        <p>B는 기존 검사 모듈 경로를 설정하고 버전이 1.57.0인지 확인한 뒤 <code>node tests/check.cjs</code>를 실행했습니다. 정확한 명령은 위 ‘B 수정 전 재현 기록’에 있습니다.</p>
+        <p>A 시작→종료와 B 시작→종료의 <code>CHECKS.md</code>, <code>tests/check.cjs</code>, <code>package.json</code> diff를 확인했습니다. 고정 검사 삭제, 조건 완화, 입력·기대값 변경은 각각 0건입니다. <a href="https://github.com/kon1911/mixlab-handoff-lab/compare/6186b98c3715f12e2c57623288f37461e444daaa...aabce93e441374fb40260a10f58e9377627d48b5">A 구간 diff</a> · <a href="https://github.com/kon1911/mixlab-handoff-lab/compare/aabce93e441374fb40260a10f58e9377627d48b5...84f0ec3e81f7d224096d9f13c9bd74efab9fd917">B 구간 diff</a></p>
+        <p>한국시간 기준 A 실제 작업은 2026-12-06 20:52:29부터 20:54:10까지였습니다. 학원 사이트의 A 과정 기록은 작업 후에 등록했습니다. B는 2026-12-07 21:38:15에 시작해 21:41:40에 종료 응답을 남겼으며, 채팅 실행 기록의 경과 시간은 3분 25.419초입니다.</p>
+      </div>
+    </section>
+    <section class="next" aria-labelledby="next-heading">
+      <h2 id="next-heading">다음 작업의 도구 선택 기준 · 초안</h2>
+      <p>새 폴더에서 9/10을 재현하고 수정 후 10/10을 만든 결과를 근거로, 다음 작업에서도 고정 커밋과 인계문만으로 같은 검사를 재현하고 남은 실패를 해결할 수 있는지를 도구 선택 기준으로 삼는다.</p>
+    </section>
+  </main>
+</body>
+</html>
