@@ -185,17 +185,27 @@ const undoMoveButton = document.querySelector("#undo-move");
 let lastMoveStart = null;
 let drag;
 
-undoMoveButton.addEventListener("click", () => {
-  if (!lastMoveStart) return;
+function undoLastMove() {
+  if (!lastMoveStart || drag) return;
   model.x = lastMoveStart.x;
   model.y = lastMoveStart.y;
   lastMoveStart = null;
   undoMoveButton.disabled = true;
   refresh();
+}
+
+undoMoveButton.addEventListener("click", undoLastMove);
+// Scope the shortcut to the canvas: text fields retain their native editing undo.
+canvas.addEventListener("keydown", event => {
+  if (event.defaultPrevented || event.isComposing || !event.ctrlKey || event.shiftKey ||
+      event.altKey || event.metaKey || event.key.toLowerCase() !== "z") return;
+  event.preventDefault();
+  if (!event.repeat) undoLastMove();
 });
 canvas.addEventListener("pointerdown", event => {
   const point = canvasPoint(event);
   if (drag || event.button !== 0 || !hitsText(point)) return;
+  canvas.focus({preventScroll: true});
   drag = {
     id: event.pointerId,
     dx: point.x - bounds.left,
